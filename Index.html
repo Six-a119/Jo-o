@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thzinn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --overlay: rgba(0,0,0,0.45);
+      --accent: #9b59b6;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Arial,Helvetica,sans-serif;background:var(--bg);color:#fff}
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+    }
+    /* background image */
+    .bg-img{
+      position:absolute;inset:0;
+      background-image: url('thzinn.jpg');
+      background-size:cover;
+      background-position:center;
+      filter:blur(6px) saturate(1.05) contrast(0.95);
+      transform: scale(1.05);
+    }
+    .bg-overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.6));}
+
+    .card{
+      position:relative;
+      z-index:2;
+      width:min(920px,94%);
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:42px 36px;
+      box-shadow: 0 10px 40px rgba(2,2,2,0.6);
+      backdrop-filter: blur(6px) saturate(1.1);
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:28px;
+      align-items:center;
+    }
+    .card-left{padding:6px 12px}
+    h1{
+      font-size: clamp(36px,6vw,64px);
+      line-height:0.95;
+      margin:0 0 6px 0;
+      font-weight:800;
+      letter-spacing:-1px;
+      color:transparent;
+      -webkit-text-stroke: 1px #ffffffcc;
+      background: linear-gradient(90deg,#ffffff,#d1c8ff 60%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: 0 6px 30px rgba(0,0,0,0.6);
+    }
+    p.lead{margin:0 0 16px 0;opacity:0.9}
+
+    .stamp{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.06);
+      font-weight:600;
+      font-size:14px;
+      transform:translateY(-6px);
+    }
+
+    /* right column image preview */
+    .card-right{
+      height:260px;
+      border-radius:12px;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.1));
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .card-right .thumb{
+      width:100%;height:100%;background-image:url('thzinn.jpg');background-size:cover;background-position:center;transition:transform .9s cubic-bezier(.2,.9,.2,1);filter:grayscale(0.02) contrast(1.02);
+    }
+    .card-right:hover .thumb{transform:scale(1.08) rotate(-1.2deg)}
+
+    /* floating title in corner */
+    .float-title{
+      position:absolute;left:28px;top:28px;z-index:3;
+      background:linear-gradient(90deg, rgba(0,0,0,0.45), rgba(0,0,0,0.15));
+      padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);
+      font-weight:700;letter-spacing:2px;font-size:13px
+    }
+
+    /* responsive */
+    @media (max-width:880px){
+      .card{grid-template-columns:1fr;}
+      .card-right{height:200px}
+    }
+
+    footer{position:absolute;bottom:18px;left:18px;z-index:3;font-size:13px;opacity:0.7}
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="bg-img" aria-hidden="true"></div>
+    <div class="bg-overlay" aria-hidden="true"></div>
+
+    <div class="float-title">Thzinn</div>
+
+    <article class="card" role="main">
+      <div class="card-left">
+        <span class="stamp">Identidade</span>
+        <h1>Thzinn</h1>
+        <p class="lead">Uma página simples e elegante com a sua imagem como destaque. Este layout usa efeito de desfoque no fundo, e um cartão central com uma pré‑visualização da imagem.</p>
+        <p style="margin-top:18px;opacity:0.85">Dica: salve a imagem enviada como <strong>thzinn.jpg</strong> na mesma pasta deste arquivo para que tudo funcione corretamente.</p>
+      </div>
+
+      <div class="card-right" aria-hidden="true">
+        <div class="thumb"></div>
+      </div>
+    </article>
+
+    <footer>Feito com ♥ — Thzinn</footer>
+  </section>
+</body>
+</html>
